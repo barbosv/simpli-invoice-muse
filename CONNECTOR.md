@@ -33,7 +33,7 @@
 
 - There is no `registration_url` because dynamic client registration is disabled on the Auth0 tenant, so the Muse client is pre-registered in the Auth0 dashboard instead.
 
-- The Auth0 Muse client is `tpc_syqDJoVehDrSc7LnLpamE4`. Copy Muse's callback URL from the credential capture page into its Allowed Callback URLs before connecting.
+- The public Auth0 Muse client is `tpc_syqDJoVehDrSc7LnLpamE4`. Its Muse callback (`https://agent.meta.ai/api/hatch/oauth/callback`) is already configured by the maintainer. Installers do not need Auth0 dashboard access. If Muse displays a different callback or Auth0 reports a callback mismatch, contact support rather than creating a client or changing the issuer.
 
 - Muse is a public OAuth client: enter only the client ID above in credential capture, with no client secret. Use Authorization Code with PKCE S256 and the Refresh Token grant. The client ID is public and may ship in this repository.
 
@@ -398,7 +398,7 @@ python3 ~/workspace/custom-connectors/custom.simpli-invoice/bin/mcp_client.py ca
 
 - Muse uses `cloud:access offline_access` so it can refresh; ChatGPT MCP stays access-only (no `offline_access`). After a revoke then re-approve, a surviving Muse refresh grant can re-bind the live epoch — rotate or shorten refresh lifetime if that is unacceptable.
 
-- Phone sync and native review still require an active **ChatGPT** connection epoch. Approving Muse alone does not unlock the iPhone Connect path.
+- Before connecting Muse, enroll the physical iPhone and enable **Settings → Connect → Connect to Agents** using the same Apple or Google account. This unified switch approves the supported integrations needed for cloud drafts and native review.
 
 - Production secretless OAuth reconnection succeeded for an existing enrolled user on November 30, 2026. Fresh-user installation and enrollment still require a separate end-to-end check.
 
