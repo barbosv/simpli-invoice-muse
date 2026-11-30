@@ -1,0 +1,5 @@
+name: "simpli_invoice"
+title: "Simpli Invoice"
+description: "Draft and look up Simpli Invoice cloud invoices, estimates, and customers when the user asks about billing work."
+category: "Work and knowledge"
+include_in_prompt: true
