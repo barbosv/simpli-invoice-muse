@@ -55,7 +55,7 @@ python3 ~/workspace/custom-connectors/custom.simpli-invoice/bin/mcp_client.py ca
 
 - Keep redirects disabled on authenticated requests.
 
-- On a 401 or 403, check the request first. Confirm that the helper attached the credential, that the host is registered and that the placement and scopes match.
+- On a 401 or 403, check the request first. Confirm that the helper attached the credential, that the host is registered and that the placement and scopes match. A Cloudflare 403 with error 1010 means the helper sent Python's default User-Agent; keep the browser User-Agent from `mcp_client.py`.
 
 - Only when a request that carried the credential is still rejected, call `credentials.request_api_access` with the details above and `"reconnect": true`.
 
