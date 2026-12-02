@@ -32,6 +32,11 @@ ALLOWED_TOOLS: set[str] = {
     "open_in_app",
 }
 PROTOCOLS = {"2025-11-25", "2025-06-18", "2025-03-26"}
+# Cloudflare's WAF on simpli-invoice-mcp.simplitica.co blocks the default
+# Python-urllib user agent (Error 1010, browser_signature_banned), so the
+# client sends a browser user agent. This is the owner's own API, called with
+# the owner's credential; the rule is a bot filter, not an MCP access control.
+USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 
 class McpError(RuntimeError):
@@ -74,6 +79,7 @@ class Client:
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
             "MCP-Protocol-Version": self.protocol,
+            "User-Agent": USER_AGENT,
         }
         if self.session:
             headers["Mcp-Session-Id"] = self.session
