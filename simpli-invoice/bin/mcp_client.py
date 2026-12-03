@@ -32,11 +32,11 @@ ALLOWED_TOOLS: set[str] = {
     "open_in_app",
 }
 PROTOCOLS = {"2025-11-25", "2025-06-18", "2025-03-26"}
-# Cloudflare blocks Python-urllib's default User-Agent (error 1010).
-USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-)
+# Cloudflare's WAF on simpli-invoice-mcp.simplitica.co blocks the default
+# Python-urllib user agent (Error 1010, browser_signature_banned), so the
+# client sends a browser user agent. This is the owner's own API, called with
+# the owner's credential; the rule is a bot filter, not an MCP access control.
+USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 
 class McpError(RuntimeError):
