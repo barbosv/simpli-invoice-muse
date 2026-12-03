@@ -53,6 +53,7 @@ The connector reads cloud records created through supported agents. It does not 
 
 - **Cloud connection inactive:** finish phone registration and Connect to Agents using the same sign-in account. Confirm you installed the production files.
 - **Cloud connection unavailable:** contact support; this indicates a service lookup failure. Do not add a client secret.
+- **HTTP 403 from Cloudflare (error 1010):** reinstall `simpli-invoice/bin/mcp_client.py` from this repository. Production blocks Python's default urllib User-Agent; the published helper sends a browser User-Agent.
 - **Secret required:** ensure the registration uses `token_endpoint_auth_method: none`; if Muse still insists, report the capture limitation.
 - **Missing Connect screen:** install the Connect-enabled App Store release when available. Installing the plugin alone cannot enroll your account.
 
